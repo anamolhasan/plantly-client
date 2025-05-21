@@ -9,3 +9,16 @@ a.active{
    font-weight: 700;
    color: green;
 }
+
+
+.swiper-pagination-bullet {
+  @apply bg-gray-400 opacity-60 w-3 h-3 mx-1 rounded-full;
+}
+
+.swiper-pagination-bullet-active {
+  @apply bg-red-500 opacity-100 scale-110;
+}
+
+.swiper-pagination {
+  @apply flex justify-center mt-4;
+}
