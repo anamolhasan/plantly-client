@@ -31,6 +31,7 @@ const router = createBrowserRouter([
             },
             {
                 path:'allPlantly',
+                loader:()=>fetch('http://localhost:3000/plantly'),
                 Component:AllPlantly
             },
             {

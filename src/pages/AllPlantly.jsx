@@ -1,9 +1,67 @@
-import React from 'react'
+import { addDays, format } from "date-fns";
+import React, { useState } from "react";
+import { useLoaderData } from "react-router";
 
 const AllPlantly = () => {
-  return (
-    <div>AllPlantly</div>
-  )
-}
+  const initialPlantly = useLoaderData();
+  const [plantly, setPlantly] = useState(initialPlantly);
+  console.log(plantly);
 
-export default AllPlantly
+  return (
+    <div>
+      <h2 className="text-xl font-bold py-5">All Plantly</h2>
+      <div className="overflow-x-auto">
+        <table className="table">
+          {/* head */}
+          <thead>
+            <tr>
+              <th></th>
+              <th>Plant Name</th>
+              <th>Category</th>
+              <th>watering frequency</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            {/* row 1 */}
+            {plantly.map((plant) => (
+              <tr key={plant._id}>
+                <th></th>
+                <td>
+                  <div className="flex items-center gap-3">
+                    <div className="avatar">
+                      <div className="mask mask-squircle h-12 w-12">
+                        <img src={plant.photo} alt="Avatar Tailwind CSS Component" />
+                      </div>
+                    </div>
+                    <div>
+                      <div className="font-bold">{plant.name}</div>
+                    </div>
+                  </div>
+                </td>
+                <td>{plant.category}</td>
+               <td>
+  {
+    plant.wateringFrequency
+      ? format(addDays(new Date(), parseInt(plant.wateringFrequency)), "PPP")
+      : "N/A"
+  }
+</td>
+                <th>
+                  <button
+                    onClick={() => setPlantly(plant._id)}
+                    className="btn btn-ghost btn-xs"
+                  >
+                    View Details
+                  </button>
+                </th>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
+
+export default AllPlantly;
