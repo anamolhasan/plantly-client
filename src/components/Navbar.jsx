@@ -5,7 +5,7 @@ const Navbar = () => {
   return (
    <header className="p-4 dark:bg-gray-100 dark:text-gray-800">
 	<div className="container flex justify-between items-center h-16 mx-auto">
-		 <Link className='text-2xl font-bold font-mono'>Plantly</Link>
+		 <Link className='text-2xl font-bold font-mono'>🌿Plantly</Link>
 		<ul className="items-stretch hidden space-x-5 md:flex">
 			<li className="">
 				<NavLink className='hover:text-red-700' to={'/'}>Home</NavLink>

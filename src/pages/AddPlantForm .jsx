@@ -10,6 +10,18 @@ const AddPlantForm = () => {
          const formData = new FormData(form)
          const addNewPlant = Object.fromEntries(formData)
          console.log(addNewPlant)
+
+         fetch('http://localhost:3000/plantly',{
+          method:'POST',
+          headers:{
+            'content-type':'application/json'
+          },
+          body:JSON.stringify(addNewPlant)
+         })
+           .then(res => res.json())
+           .then(data => {
+            console.log('add plantly', data)
+           })
     }
   return (
     <div className="px-24">
