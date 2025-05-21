@@ -14,6 +14,9 @@ const Navbar = () => {
 				<NavLink className='hover:text-red-700' to={'/addPlantly'}>Add Plantly</NavLink>
 			</li>
 			<li className="">
+				<NavLink className='hover:text-red-700' to={'/AddPlantForm'}>AddPlantForm</NavLink>
+			</li>
+			<li className="">
 				<NavLink className='hover:text-red-700' to={'/myPlantly'}>My Plantly</NavLink>
 			</li>
 			<li className="">

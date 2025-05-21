@@ -7,6 +7,7 @@ import AllPlantly from "../pages/AllPlantly";
 import Error from "../components/Error";
 import Login from "../pages/registion/Login";
 import Register from "../pages/registion/Register";
+import AddPlantForm from "../pages/AddPlantForm ";
 
 
 
@@ -31,6 +32,10 @@ const router = createBrowserRouter([
             {
                 path:'allPlantly',
                 Component:AllPlantly
+            },
+            {
+                path:'AddPlantForm',
+                Component:AddPlantForm 
             },
             {
                 path:'login',

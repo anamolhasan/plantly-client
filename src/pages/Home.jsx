@@ -7,7 +7,7 @@ const Home = () => {
     <div>
         <Banner />
         <NewPlantly />
-        <h2>Add to section</h2>
+        <h2>Add tow section</h2>
     </div>
   )
 }
