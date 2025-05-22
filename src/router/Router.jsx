@@ -1,14 +1,13 @@
 import { createBrowserRouter } from "react-router";
 import RootLayout from "../layouts/RootLayout";
 import Home from "../pages/Home";
-import AddPlantly from "../pages/AddPlantly";
 import MyPlantly from "../pages/MyPlantly";
 import AllPlantly from "../pages/AllPlantly";
 import Error from "../components/Error";
 import Login from "../pages/registion/Login";
 import Register from "../pages/registion/Register";
-import AddPlantForm from "../pages/AddPlantForm ";
-import AllPlantDetails from "../pages/AllPlantDetails";
+import AllPlantDetails from "../pages/PlantDetails";
+import AddPlant from "../pages/AddPlant";
 
 
 
@@ -42,7 +41,7 @@ const router = createBrowserRouter([
             },
             {
                 path:'AddPlantForm',
-                Component:AddPlantForm 
+                Component:AddPlant
             },
             {
                 path:'login',

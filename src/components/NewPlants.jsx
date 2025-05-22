@@ -1,9 +1,13 @@
 import { format } from "date-fns";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Link } from "react-router"; // ✅ ঠিক path
+import { AuthContext } from "../provider/AuthContext";
 
 const NewPlants = () => {
   const [plants, setPlants] = useState([]);
+  const { user } = useContext(AuthContext);
+  console.log(user);
+  console.log(user?.creationTime);
 
   useEffect(() => {
     fetch("http://localhost:3000/plantly")
@@ -35,12 +39,12 @@ const NewPlants = () => {
             <p className="text-xs text-gray-400 italic">
               Added on:{" "}
               {plant.addedTime
-                ? format(new Date(plant.addedTime), "MM ii")
-                : "MM ii"}
+                ? format(new Date(plant.addedTime), "PPpp")
+                : "Unknown"}
             </p>
 
             <Link
-              to={`/plantly/${plant._id}`}
+              to={`/allPlantlyDetails/${plant._id}`}
               className="btn btn-sm btn-outline mt-2"
             >
               View Details

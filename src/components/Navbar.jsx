@@ -6,9 +6,9 @@ import { AuthContext } from "../provider/AuthContext";
 const Navbar = () => {
   const [toggle, setToggle] = useState(false);
   const { user, loading, logOut } = useContext(AuthContext);
-  if (loading) {
-    return <p>Loading navbar...</p>; // Optional: loader
-  }
+  // if (loading) {
+  //   return <p>Loading navbar...</p>; 
+  // }
   //  console.log(user?.displayName);
   // console.log(user?.email);
 

@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import { AuthContext } from "../provider/AuthContext";
 
-const AddPlantForm = () => {
+const AddPlant = () => {
   const { user, loading } = useContext(AuthContext);
   if (loading) {
     return <p>Loading navbar...</p>; // Optional: loader
@@ -14,6 +14,10 @@ const AddPlantForm = () => {
     const form = e.target;
     const formData = new FormData(form);
     const addNewPlant = Object.fromEntries(formData);
+
+    // ✅ Add addedTime (ISO format)
+  addNewPlant.addedTime = new Date().toISOString();
+  
     console.log(addNewPlant);
 
     fetch("http://localhost:3000/plantly", {
@@ -137,4 +141,4 @@ const AddPlantForm = () => {
   );
 };
 
-export default AddPlantForm;
+export default AddPlant;
