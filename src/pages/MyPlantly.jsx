@@ -1,9 +1,47 @@
-import React from 'react'
+import React, { useContext, useEffect, useState } from 'react'
+import { AuthContext } from '../provider/AuthContext'
 
 const MyPlantly = () => {
-  return (
-    <div>MyPlantly</div>
-  )
-}
+  const {user, loading} = useContext(AuthContext)
+  const [myPlant, setMyPlants] = useState([])
+
+  useEffect(()=>{
+    if(!loading && user?.email){
+      fetch(`http://localhost:3000/plantly?email=${user.email}`)
+        .then(res => res.json())
+        .then(data => setMyPlants(data));
+    }
+   }, [user, loading]);
+   return (
+    <div className="p-4">
+      <h2 className="text-2xl font-bold mb-4">🌿 My Plants ({myPlant.length})</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {myPlant.map(plant => (
+          <div key={plant._id} className="border p-4 rounded-lg shadow-md bg-white">
+            <img src={plant.photo} alt={plant.name} className="w-full h-40 object-cover rounded" />
+            <h3 className="text-xl font-semibold mt-2">{plant.name}</h3>
+            <p><strong>Category:</strong> {plant.category}</p>
+            <p><strong>Care Level:</strong> {plant.careLevel}</p>
+            <div className="mt-3 flex justify-between">
+              <button
+                onClick={() => navigate(`/update/${plant._id}`)}
+                className="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600"
+              >
+                Update
+              </button>
+              <button
+                onClick={() => handleDelete(plant._id)}
+                className="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 
 export default MyPlantly

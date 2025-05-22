@@ -1,9 +1,17 @@
-import React, { useState } from "react";
-import { FaMoon, FaSun } from "react-icons/fa";
+import React, { useContext, useState } from "react";
+import { FaMoon, FaSun, FaUser } from "react-icons/fa";
 import { Link, Links, NavLink } from "react-router";
+import { AuthContext } from "../provider/AuthContext";
 
 const Navbar = () => {
   const [toggle, setToggle] = useState(false);
+  const {user, loading} = useContext(AuthContext)
+   if (loading) {
+    return <p>Loading navbar...</p>; // Optional: loader
+  }
+ console.log(user?.displayName);
+console.log(user?.email);
+
   return (
     <header className="p-4 dark:bg-gray-100 dark:text-gray-800">
       <div className="container flex justify-between items-center h-16 mx-auto">
@@ -35,9 +43,10 @@ const Navbar = () => {
           <button onClick={() => setToggle(!toggle)}>
             {toggle ? <FaMoon /> : <FaSun />}
           </button>
-
+           
           <Link to={"/login"} className="self-center px-8 py-3 rounded">
             Sign in
+            <FaUser />
           </Link>
           <Link
             to={"/register"}

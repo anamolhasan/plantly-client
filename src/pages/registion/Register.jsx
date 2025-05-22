@@ -1,4 +1,4 @@
-import React, {  useContext, useState } from "react";
+import React, { useContext, useState } from "react";
 import {
   FaEye,
   FaEyeSlash,
@@ -10,48 +10,62 @@ import { Link } from "react-router";
 import { AuthContext } from "../../provider/AuthContext";
 import Swal from "sweetalert2";
 
-
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const {createUser} = useContext(AuthContext)
+  const { createUser, user,setUser, updateUser } = useContext(AuthContext);
+  // console.log(user);
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
     const form = e.target;
     const formData = new FormData(form);
-    const {email, password, ...restFormData} = Object.fromEntries(formData.entries())
+    const { email, password, ...restFormData } = Object.fromEntries(
+      formData.entries()
+    );
     // const updateform = Object.fromEntries(formData.entries());
     // console.log(updateform);
 
-
     // create user in the firebase
-    createUser(email,password)
-     .then(result => {
-         console.log(result.user)
+    createUser(email, password)
+      .then((result) => {
+        const newUser = result.user;
 
-         const userProfile = {
+
+        updateUser({
+          displayName: restFormData?.name || "", 
+          photoURL:restFormData?.photo || "",
+        })
+         .then(()=>{
+          setUser({...newUser,displayName: restFormData?.name || "",  photoURL:restFormData?.photo || ""})
+          // navigate('/')
+         }).catch((error) => {
+          // An error occurred
+          console.log(error.massage)
+          setUser(newUser)
+        });
+
+        const userProfile = {
           email,
-          name: restFormData?.name || '',
-          photoURL: restFormData?.photo || '',
-          creationTime:result.user?.metadata?.creationTime,
-          lastSignInTime: result.user?.metadata?.lastSignInTime
-         }
-
+          name: restFormData?.name || "",
+          photoURL: restFormData?.photo || "",
+          creationTime: result.user?.metadata?.creationTime,
+          lastSignInTime: result.user?.metadata?.lastSignInTime,
+        };
 
         //  save user info in the database
-        fetch('http://localhost:3000/users',{
-          method:'POST',
-          headers:{
-            'content-type':'application/json',
+        fetch("http://localhost:3000/users", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
           },
-          body:JSON.stringify(userProfile)
+          body: JSON.stringify(userProfile),
         })
-          .then(res => res.json())
-          .then((data)=>{
-            console.log('after profile save', data)
-            if(data.insertedId){
-               Swal.fire({
+          .then((res) => res.json())
+          .then((data) => {
+            console.log("after profile save", data);
+            if (data.insertedId) {
+              Swal.fire({
                 position: "center",
                 icon: "success",
                 title: "Your account is created",
@@ -59,17 +73,16 @@ const Register = () => {
                 timer: 1500,
               });
             }
-          })
-     })
-     .catch(error => {
-       console.log(error.message);
-      Swal.fire({
-        icon: "error",
-        title: "Oops...",
-        text: error.message,
+          });
+      })
+      .catch((error) => {
+        console.log(error.message);
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: error.message,
+        });
       });
-     })
-    
   };
 
   return (

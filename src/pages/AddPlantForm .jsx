@@ -1,28 +1,33 @@
-import React from "react";
+import React, { useContext } from "react";
+import { AuthContext } from "../provider/AuthContext";
 
 const AddPlantForm = () => {
+  const { user, loading } = useContext(AuthContext);
+  if (loading) {
+    return <p>Loading navbar...</p>; // Optional: loader
+  }
+  console.log(user?.email);
 
+  const handleAddNewPlant = (e) => {
+    e.preventDefault();
 
-    const handleAddNewPlant = e => {
-         e.preventDefault()
+    const form = e.target;
+    const formData = new FormData(form);
+    const addNewPlant = Object.fromEntries(formData);
+    console.log(addNewPlant);
 
-         const form = e.target 
-         const formData = new FormData(form)
-         const addNewPlant = Object.fromEntries(formData)
-         console.log(addNewPlant)
-
-         fetch('http://localhost:3000/plantly',{
-          method:'POST',
-          headers:{
-            'content-type':'application/json'
-          },
-          body:JSON.stringify(addNewPlant)
-         })
-           .then(res => res.json())
-           .then(data => {
-            console.log('add plantly', data)
-           })
-    }
+    fetch("http://localhost:3000/plantly", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(addNewPlant),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        console.log("add plantly", data);
+      });
+  };
   return (
     <div className="px-24">
       <h2 className="text-2xl font-bold text-center my-5">Add New Plant</h2>
@@ -82,25 +87,35 @@ const AddPlantForm = () => {
             />
           </fieldset>
           <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
-             <input type="date" name="lastWateredDate"  className="input w-full" />
+            <input
+              type="date"
+              name="lastWateredDate"
+              className="input w-full"
+            />
           </fieldset>
           <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
-             <input type="date" name="nextWateringDate"  className="input w-full" />
+            <input
+              type="date"
+              name="nextWateringDate"
+              className="input w-full"
+            />
           </fieldset>
           <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
             <input
               type="text"
-              name="userName"
-              placeholder="User Name"
-              className="input w-full"
+              name="username"
+              defaultValue={user?.displayName}
+              readOnly
+              className="input input-bordered w-full"
             />
           </fieldset>
           <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
             <input
               type="email"
               name="email"
-              placeholder="User Email"
-              className="input w-full"
+              defaultValue={user?.email}
+              readOnly
+              className="input input-bordered w-full"
             />
           </fieldset>
         </div>

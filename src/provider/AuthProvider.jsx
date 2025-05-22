@@ -4,6 +4,8 @@ import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
   signInWithEmailAndPassword,
+  signOut,
+  updateProfile,
 } from "firebase/auth";
 import { auth } from "../firebase/firebase.init";
 
@@ -23,6 +25,15 @@ const AuthProvider = ({ children }) => {
     return signInWithEmailAndPassword(auth, email, password);
   };
 
+  //   update user
+  const updateUser = (updateData) => {
+    return updateProfile(auth.currentUser, updateData);
+  };
+
+  // log out user
+  const logOut = () => {
+    return signOut(auth);
+  };
   // ---------------------
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (createUser) => {
@@ -42,6 +53,8 @@ const AuthProvider = ({ children }) => {
     setLoading,
     createUser,
     signinUser,
+    updateUser,
+    logOut,
   };
   return <AuthContext value={userInfo}>{children}</AuthContext>;
 };
