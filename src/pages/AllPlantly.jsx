@@ -1,11 +1,12 @@
 import { addDays, format } from "date-fns";
 import React, { useState } from "react";
-import { useLoaderData } from "react-router";
+import { Link, useLoaderData } from "react-router";
 
 const AllPlantly = () => {
   const initialPlantly = useLoaderData();
   const [plantly, setPlantly] = useState(initialPlantly);
   console.log(plantly);
+  
 
   return (
     <div>
@@ -31,7 +32,10 @@ const AllPlantly = () => {
                   <div className="flex items-center gap-3">
                     <div className="avatar">
                       <div className="mask mask-squircle h-12 w-12">
-                        <img src={plant.photo} alt="Avatar Tailwind CSS Component" />
+                        <img
+                          src={plant.photo}
+                          alt="Avatar Tailwind CSS Component"
+                        />
                       </div>
                     </div>
                     <div>
@@ -40,20 +44,23 @@ const AllPlantly = () => {
                   </div>
                 </td>
                 <td>{plant.category}</td>
-               <td>
-  {
-    plant.wateringFrequency
-      ? format(addDays(new Date(), parseInt(plant.wateringFrequency)), "PPP")
-      : "N/A"
-  }
-</td>
+                <td>
+                  {plant.wateringFrequency
+                    ? format(
+                        addDays(new Date(), parseInt(plant.wateringFrequency)),
+                        "PPP"
+                      )
+                    : "N/A"}
+                </td>
                 <th>
-                  <button
-                    onClick={() => setPlantly(plant._id)}
+                 <Link to={`/allPlantlyDetails/${plant._id}`}>
+                     <button
+                    
                     className="btn btn-ghost btn-xs"
                   >
                     View Details
                   </button>
+                  </Link>
                 </th>
               </tr>
             ))}

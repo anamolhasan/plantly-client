@@ -8,6 +8,7 @@ import Error from "../components/Error";
 import Login from "../pages/registion/Login";
 import Register from "../pages/registion/Register";
 import AddPlantForm from "../pages/AddPlantForm ";
+import AllPlantDetails from "../pages/AllPlantDetails";
 
 
 
@@ -21,10 +22,10 @@ const router = createBrowserRouter([
                 index:true,
                 Component:Home
             },
-            {
-                path:'addPlantly',
-                Component:AddPlantly
-            },
+            // {
+            //     path:'addPlantly',
+            //     Component:AddPlantly
+            // },
             {
                 path:'myPlantly',
                 Component:MyPlantly
@@ -35,6 +36,11 @@ const router = createBrowserRouter([
                 Component:AllPlantly
             },
             {
+                path:'allPlantlyDetails/:id',
+                loader:({params})=>fetch(`http://localhost:3000/plantly/${params.id}`),
+                Component:AllPlantDetails
+            },
+            {
                 path:'AddPlantForm',
                 Component:AddPlantForm 
             },
@@ -43,7 +49,7 @@ const router = createBrowserRouter([
                 Component:Login
             },
             {
-                path:'register',
+                path:'register', 
                 Component:Register
             }
         ]

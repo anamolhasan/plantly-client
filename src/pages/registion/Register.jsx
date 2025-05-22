@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, {  useContext, useState } from "react";
 import {
   FaEye,
   FaEyeSlash,
@@ -7,20 +7,70 @@ import {
   FaTwitter,
 } from "react-icons/fa";
 import { Link } from "react-router";
+import { AuthContext } from "../../provider/AuthContext";
+import Swal from "sweetalert2";
+
 
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
-
+  const {createUser} = useContext(AuthContext)
 
   const handleSubmit = (e) => {
-      e.preventDefault()
+    e.preventDefault();
 
-      const form = e.target 
-      const formData = new FormData(form)
-      // const {email, password, ...restFormData} = Object.fromEntries(formData.entries())
-      const updateform = Object.fromEntries(formData.entries())
-      console.log(updateform)
-  }
+    const form = e.target;
+    const formData = new FormData(form);
+    const {email, password, ...restFormData} = Object.fromEntries(formData.entries())
+    // const updateform = Object.fromEntries(formData.entries());
+    // console.log(updateform);
+
+
+    // create user in the firebase
+    createUser(email,password)
+     .then(result => {
+         console.log(result.user)
+
+         const userProfile = {
+          email,
+          name: restFormData?.name || '',
+          photoURL: restFormData?.photo || '',
+          creationTime:result.user?.metadata?.creationTime,
+          lastSignInTime: result.user?.metadata?.lastSignInTime
+         }
+
+
+        //  save user info in the database
+        fetch('http://localhost:3000/users',{
+          method:'POST',
+          headers:{
+            'content-type':'application/json',
+          },
+          body:JSON.stringify(userProfile)
+        })
+          .then(res => res.json())
+          .then((data)=>{
+            console.log('after profile save', data)
+            if(data.insertedId){
+               Swal.fire({
+                position: "center",
+                icon: "success",
+                title: "Your account is created",
+                showConfirmButton: false,
+                timer: 1500,
+              });
+            }
+          })
+     })
+     .catch(error => {
+       console.log(error.message);
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: error.message,
+      });
+     })
+    
+  };
 
   return (
     <div className="w-full max-w-lg mx-auto my-10 p-8 space-y-3 rounded-xl dark:bg-gray-50 dark:text-gray-800">
@@ -87,7 +137,10 @@ const Register = () => {
             </button>
           </div>
         </div>
-        <button type="submit" className="block w-full p-3 text-center rounded-sm dark:text-gray-50 dark:bg-violet-600">
+        <button
+          type="submit"
+          className="block w-full p-3 text-center rounded-sm dark:text-gray-50 dark:bg-violet-600"
+        >
           Register
         </button>
       </form>
