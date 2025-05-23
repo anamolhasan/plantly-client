@@ -1,27 +1,71 @@
-import React, { useContext, useEffect, useState } from 'react'
-import { AuthContext } from '../provider/AuthContext'
+import React, { useContext, useEffect, useState } from "react";
+import { AuthContext } from "../provider/AuthContext";
+import Swal from "sweetalert2";
+import { useNavigate } from "react-router";
 
 const MyPlantly = () => {
-  const {user, loading} = useContext(AuthContext)
-  const [myPlant, setMyPlants] = useState([])
+  const { user, loading } = useContext(AuthContext);
+  const [myPlant, setMyPlants] = useState([]);
+  const navigate = useNavigate();
 
-  useEffect(()=>{
-    if(!loading && user?.email){
+  useEffect(() => {
+    if (!loading && user?.email) {
       fetch(`http://localhost:3000/plantly?email=${user.email}`)
-        .then(res => res.json())
-        .then(data => setMyPlants(data));
+        .then((res) => res.json())
+        .then((data) => setMyPlants(data));
     }
-   }, [user, loading]);
-   return (
+  }, [user, loading]);
+
+   const handleDelete = (_id) => {
+    console.log(_id)
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!"
+    }).then((result) => {
+      if (result.isConfirmed) {
+        fetch(`http://localhost:3000/plantly/${_id}`, {
+          method: 'DELETE',
+        })
+          .then(res => res.json())
+          .then(data => {
+  if (data.deletedCount) {
+    Swal.fire("Deleted!", "Your plant has been deleted.", "success");
+    setMyPlants(prevPlants => prevPlants.filter(p => p._id !== _id));
+  }
+});
+
+      }
+    });
+  };
+
+  return (
     <div className="p-4">
-      <h2 className="text-2xl font-bold mb-4">🌿 My Plants ({myPlant.length})</h2>
+      <h2 className="text-2xl font-bold mb-4">
+        🌿 My Plants ({myPlant.length})
+      </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {myPlant.map(plant => (
-          <div key={plant._id} className="border p-4 rounded-lg shadow-md bg-white">
-            <img src={plant.photo} alt={plant.name} className="w-full h-40 object-cover rounded" />
+        {myPlant.map((plant) => (
+          <div
+            key={plant._id}
+            className="border p-4 rounded-lg shadow-md bg-white"
+          >
+            <img
+              src={plant.photo}
+              alt={plant.name}
+              className="w-full h-40 object-cover rounded"
+            />
             <h3 className="text-xl font-semibold mt-2">{plant.name}</h3>
-            <p><strong>Category:</strong> {plant.category}</p>
-            <p><strong>Care Level:</strong> {plant.careLevel}</p>
+            <p>
+              <strong>Category:</strong> {plant.category}
+            </p>
+            <p>
+              <strong>Care Level:</strong> {plant.careLevel}
+            </p>
             <div className="mt-3 flex justify-between">
               <button
                 onClick={() => navigate(`/update/${plant._id}`)}
@@ -43,5 +87,4 @@ const MyPlantly = () => {
   );
 };
 
-
-export default MyPlantly
+export default MyPlantly;
