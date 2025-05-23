@@ -5,37 +5,37 @@ import { Link, useLoaderData } from "react-router";
 const AllPlantly = () => {
   const initialPlantly = useLoaderData();
   const [plantly, setPlantly] = useState(initialPlantly);
-  console.log(plantly);
-  
 
   return (
-    <div>
-      <h2 className="text-xl font-bold py-5">All Plantly</h2>
+    <div className="p-4">
+      <h2 className="text-xl font-bold py-5 text-gray-800 dark:text-black">
+        All Plantly
+      </h2>
       <div className="overflow-x-auto">
-        <table className="table">
+        <table className="table text-gray-800 dark:text-white">
           {/* head */}
-          <thead>
+          <thead className="bg-gray-300 dark:bg-gray-600 dark:text-white">
             <tr>
               <th>No</th>
               <th>Plant Name</th>
-              <th>User email</th>
+              <th>User Email</th>
               <th>Category</th>
-              <th>watering frequency</th>
+              <th>Watering Frequency</th>
               <th>Details</th>
             </tr>
           </thead>
-          <tbody>
-            {/* row 1 */}
+          <tbody className="bg-white dark:bg-gray-900">
             {plantly.map((plant, index) => (
-              <tr key={plant._id}>
-                <th>{index +1}</th>
+              <tr key={plant._id} className="hover:bg-gray-100 dark:hover:bg-gray-800">
+                <th>{index + 1}</th>
                 <td>
                   <div className="flex items-center gap-3">
                     <div className="avatar">
                       <div className="mask mask-squircle h-12 w-12">
                         <img
                           src={plant.photo}
-                          alt="Avatar Tailwind CSS Component"
+                          alt="Plant"
+                          className="object-cover"
                         />
                       </div>
                     </div>
@@ -55,13 +55,10 @@ const AllPlantly = () => {
                     : "N/A"}
                 </td>
                 <th>
-                 <Link to={`/allPlantlyDetails/${plant._id}`}>
-                     <button
-                    
-                    className="btn btn-ghost btn-xs"
-                  >
-                    View Details
-                  </button>
+                  <Link to={`/allPlantlyDetails/${plant._id}`}>
+                    <button className="btn btn-ghost btn-xs dark:text-white hover:text-black">
+                      View Details
+                    </button>
                   </Link>
                 </th>
               </tr>
