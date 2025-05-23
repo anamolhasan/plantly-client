@@ -1,12 +1,15 @@
 import React, { useContext } from "react";
 import { AuthContext } from "../provider/AuthContext";
+import Swal from "sweetalert2";
+import { useNavigate } from "react-router";
 
 const AddPlant = () => {
   const { user, loading } = useContext(AuthContext);
-  if (loading) {
-    return <p>Loading navbar...</p>; // Optional: loader
-  }
-  console.log(user?.email);
+  const navigate = useNavigate()
+  // if (loading) {
+  //   return <p>Loading navbar...</p>; 
+  // }
+  // console.log(user?.email);
 
   const handleAddNewPlant = (e) => {
     e.preventDefault();
@@ -28,8 +31,12 @@ const AddPlant = () => {
       body: JSON.stringify(addNewPlant),
     })
       .then((res) => res.json())
-      .then((data) => {
-        console.log("add plantly", data);
+       .then((data) => {
+        if (data.insertedId || data._id) {
+          // ✅ সফল মেসেজ দেখানো হচ্ছে
+          Swal.fire("🌿 সফল!", "নতুন গাছ যোগ হয়েছে!", "success");
+          navigate("/myPlantly"); // 👉 স্বয়ংক্রিয়ভাবে /myPlantly রাউটে চলে যাবে
+        }
       });
   };
   return (
@@ -42,6 +49,7 @@ const AddPlant = () => {
             <input
               type="text"
               name="name"
+              required
               className="input w-full"
               placeholder="Plant Name"
             />
@@ -51,13 +59,14 @@ const AddPlant = () => {
             <input
               type="text"
               name="photo"
+                required
               className="input w-full"
               placeholder="Images URL"
             />
           </fieldset>
           <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
             {/* <label className="label">Page title</label> */}
-            <select name="category" className="input w-full">
+            <select name="category"   required className="input w-full">
               <option value="">Select Category</option>
               <option value="succulent">Succulent</option>
               <option value="fern">Fern</option>
@@ -66,7 +75,7 @@ const AddPlant = () => {
           </fieldset>
           <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
             {/* <label className="label">Page title</label> */}
-            <select name="careLevel" className="input w-full">
+            <select name="careLevel"   required className="input w-full">
               <option value="">Select Care Level</option>
               <option value="easy">Easy</option>
               <option value="moderate">Moderate</option>
@@ -77,6 +86,7 @@ const AddPlant = () => {
             <input
               type="text"
               name="wateringFrequency"
+                required
               placeholder="Watering Frequency (e.g., every 3 days)"
               className="input w-full"
             />
@@ -86,6 +96,7 @@ const AddPlant = () => {
             <input
               type="text"
               name="healthStatus"
+                required
               placeholder="Health Status"
               className="input w-full"
             />
@@ -93,6 +104,7 @@ const AddPlant = () => {
           <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
             <input
               type="date"
+                required
               name="lastWateredDate"
               className="input w-full"
             />
@@ -100,6 +112,7 @@ const AddPlant = () => {
           <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
             <input
               type="date"
+                required
               name="nextWateringDate"
               className="input w-full"
             />

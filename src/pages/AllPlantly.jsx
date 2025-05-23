@@ -16,8 +16,9 @@ const AllPlantly = () => {
           {/* head */}
           <thead>
             <tr>
-              <th></th>
+              <th>No</th>
               <th>Plant Name</th>
+              <th>User email</th>
               <th>Category</th>
               <th>watering frequency</th>
               <th>Details</th>
@@ -25,9 +26,9 @@ const AllPlantly = () => {
           </thead>
           <tbody>
             {/* row 1 */}
-            {plantly.map((plant) => (
+            {plantly.map((plant, index) => (
               <tr key={plant._id}>
-                <th></th>
+                <th>{index +1}</th>
                 <td>
                   <div className="flex items-center gap-3">
                     <div className="avatar">
@@ -43,6 +44,7 @@ const AllPlantly = () => {
                     </div>
                   </div>
                 </td>
+                <td>{plant.email}</td>
                 <td>{plant.category}</td>
                 <td>
                   {plant.wateringFrequency

@@ -6,13 +6,16 @@ import {
   FaGoogle,
   FaTwitter,
 } from "react-icons/fa";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../provider/AuthContext";
 import { toast } from "react-toastify";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const { signinUser } = useContext(AuthContext);
+  const location = useLocation()
+  const navigate = useNavigate()
+  const from = location.state?.from?.pathname || '/'
 
   const handleSingIn = (e) => {
     e.preventDefault();
@@ -25,7 +28,7 @@ const Login = () => {
     signinUser(email, password)
       .then((result) => {
         toast.success("Google রেজিস্ট্রেশন সফল হয়েছে!");
-        // navigate(from, { replace: true });
+        navigate(from, { replace: true });
       })
       .catch((error) => {
         console.error("Google login failed", error);

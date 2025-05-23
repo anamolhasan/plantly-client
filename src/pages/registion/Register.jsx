@@ -6,14 +6,17 @@ import {
   FaGoogle,
   FaTwitter,
 } from "react-icons/fa";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../provider/AuthContext";
 import Swal from "sweetalert2";
 
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const { createUser, user,setUser, updateUser } = useContext(AuthContext);
+  const { createUser, user, setUser, updateUser } = useContext(AuthContext);
   // console.log(user);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const from = location.state?.from?.pathname || "/";
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -31,19 +34,24 @@ const Register = () => {
       .then((result) => {
         const newUser = result.user;
 
-
         updateUser({
-          displayName: restFormData?.name || "", 
-          photoURL:restFormData?.photo || "",
+          displayName: restFormData?.name || "",
+          photoURL: restFormData?.photo || "",
         })
-         .then(()=>{
-          setUser({...newUser,displayName: restFormData?.name || "",  photoURL:restFormData?.photo || ""})
-          // navigate('/')
-         }).catch((error) => {
-          // An error occurred
-          console.log(error.massage)
-          setUser(newUser)
-        });
+          .then(() => {
+            setUser({
+              ...newUser,
+              displayName: restFormData?.name || "",
+              photoURL: restFormData?.photo || "",
+            });
+           
+            navigate(from, { replace: true });
+          })
+          .catch((error) => {
+            // An error occurred
+            console.log(error.massage);
+            setUser(newUser);
+          });
 
         const userProfile = {
           email,

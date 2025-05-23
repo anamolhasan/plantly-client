@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../provider/AuthContext";
 import Swal from "sweetalert2";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const MyPlantly = () => {
   const { user, loading } = useContext(AuthContext);
@@ -45,9 +45,14 @@ const MyPlantly = () => {
 
   return (
     <div className="p-4">
-      <h2 className="text-2xl font-bold mb-4">
+     <div className="flex justify-between">
+       <h2 className="text-2xl font-bold mb-4">
         🌿 My Plants ({myPlant.length})
       </h2>
+       <Link to={'/AddPlantForm'} className="text-xl font-bold mb-4   btn ">
+        🌿 Add New Plants
+      </Link>
+     </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {myPlant.map((plant) => (
           <div

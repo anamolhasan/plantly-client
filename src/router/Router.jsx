@@ -8,6 +8,7 @@ import Login from "../pages/registion/Login";
 import Register from "../pages/registion/Register";
 import AllPlantDetails from "../pages/PlantDetails";
 import AddPlant from "../pages/AddPlant";
+import PrivateRoute from "../provider/PrivateRoute";
 
 
 
@@ -27,7 +28,9 @@ const router = createBrowserRouter([
             // },
             {
                 path:'myPlantly',
-                Component:MyPlantly
+                element:<PrivateRoute>
+                    <MyPlantly />
+                </PrivateRoute>
             },
             {
                 path:'allPlantly',
@@ -41,7 +44,9 @@ const router = createBrowserRouter([
             },
             {
                 path:'AddPlantForm',
-                Component:AddPlant
+                element: <PrivateRoute>
+                    <AddPlant />
+                </PrivateRoute>
             },
             {
                 path:'login',
