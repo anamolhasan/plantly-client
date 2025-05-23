@@ -7,6 +7,7 @@ const Error = () => {
     <div className=''>
       <Navbar />
         <h1 className='text-7xl font-bold text-red-600 dark:text-black text-center py-40'>404 Not Fount</h1>
+        <h2 className='text-3xl font-bold text-green-800 dark:text-black text-center'>Oops! Page Not Found 🌱</h2>
        <div className='text-center'>
        <button className='btn btn-success '>
           <Link to={'/'}>Go to Home pages</Link>

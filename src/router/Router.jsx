@@ -40,7 +40,7 @@ const router = createBrowserRouter([
                     
                     <UpdatePlantly />
                 </PrivateRoute>
-            },
+            }, 
             {
                 path:'allPlantly',
                 loader:()=>fetch('http://localhost:3000/plantly'),
