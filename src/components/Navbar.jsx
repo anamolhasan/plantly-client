@@ -2,15 +2,12 @@ import React, { useContext, useState } from "react";
 import { FaMoon, FaSignOutAlt, FaSun, FaUser } from "react-icons/fa";
 import { Link, Links, NavLink } from "react-router";
 import { AuthContext } from "../provider/AuthContext";
+import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
-  const [toggle, setToggle] = useState(false);
+  
   const { user, loading, logOut } = useContext(AuthContext);
-  // if (loading) {
-  //   return <p>Loading navbar...</p>; 
-  // }
-  //  console.log(user?.displayName);
-  // console.log(user?.email);
+ 
 
   const handleLogout = () => {
     logOut()
@@ -20,7 +17,8 @@ const Navbar = () => {
       .catch((error) => console.error(error));
   };
   return (
-    <header className="p-4 dark:bg-gray-100 dark:text-gray-800">
+   <header className="p-4 bg-gray-200 dark:bg-gray-900 dark:text-white">
+
       <div className="container flex justify-between items-center h-16 mx-auto">
         <Link to={"/"} className="text-2xl font-bold font-mono">
           🌿Plantly
@@ -49,10 +47,10 @@ const Navbar = () => {
           </li>
         </ul>
         <div className="items-center flex-shrink-0 hidden  md:flex">
-          <button onClick={() => setToggle(!toggle)}>
+          {/* <button onClick={() => setToggle(!toggle)}>
             {toggle ? <FaMoon /> : <FaSun />}
-          </button>
-
+          </button> */}
+           <ThemeToggle />
           <div className="flex-none gap-2 ml-3 items-center flex">
             {user ? (
               <>
