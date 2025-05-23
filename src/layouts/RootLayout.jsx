@@ -6,7 +6,7 @@ import { ToastContainer } from 'react-toastify'
 
 const RootLayout = () => {
   return (
-    <div>
+    <div  className='bg-gray-50 dark:bg-gray-900'>
         <Navbar />
          <div className='container mx-auto '>
              <Outlet />

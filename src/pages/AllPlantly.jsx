@@ -8,7 +8,7 @@ const AllPlantly = () => {
 
   return (
     <div className="p-4">
-      <h2 className="text-xl font-bold py-5 text-gray-800 dark:text-black">
+      <h2 className="text-xl font-bold py-5 text-gray-800 dark:text-white">
         All Plantly
       </h2>
       <div className="overflow-x-auto">

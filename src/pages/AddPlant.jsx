@@ -32,7 +32,7 @@ const AddPlant = () => {
   };
 
   return (
-    <div className="px-4 md:px-24 py-10 bg-white  text-black  min-h-screen">
+    <div className="px-4 md:px-24 py-10 bg-white dark:bg-gray-600  text-black  min-h-screen">
       <h2 className="text-3xl font-bold text-center mb-8 text-black">🌱 Add New Plant</h2>
 
       <form onSubmit={handleAddNewPlant}>

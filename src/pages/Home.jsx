@@ -5,7 +5,7 @@ import Carousel1 from '../components/carousel/Carousel1'
 
 const Home = () => {
   return (
-    <div>
+    <div className=''>
         <Banner />
       
         <NewPlants />

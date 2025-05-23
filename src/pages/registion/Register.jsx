@@ -13,27 +13,19 @@ import Swal from "sweetalert2";
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
   const { createUser, user, setUser, updateUser } = useContext(AuthContext);
-  // console.log(user);
   const location = useLocation();
   const navigate = useNavigate();
   const from = location.state?.from?.pathname || "/";
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
     const form = e.target;
     const formData = new FormData(form);
-    const { email, password, ...restFormData } = Object.fromEntries(
-      formData.entries()
-    );
-    // const updateform = Object.fromEntries(formData.entries());
-    // console.log(updateform);
+    const { email, password, ...restFormData } = Object.fromEntries(formData.entries());
 
-    // create user in the firebase
     createUser(email, password)
       .then((result) => {
         const newUser = result.user;
-
         updateUser({
           displayName: restFormData?.name || "",
           photoURL: restFormData?.photo || "",
@@ -44,12 +36,10 @@ const Register = () => {
               displayName: restFormData?.name || "",
               photoURL: restFormData?.photo || "",
             });
-           
             navigate(from, { replace: true });
           })
           .catch((error) => {
-            // An error occurred
-            console.log(error.massage);
+            console.log(error.message);
             setUser(newUser);
           });
 
@@ -61,7 +51,6 @@ const Register = () => {
           lastSignInTime: result.user?.metadata?.lastSignInTime,
         };
 
-        //  save user info in the database
         fetch("http://localhost:3000/users", {
           method: "POST",
           headers: {
@@ -71,7 +60,6 @@ const Register = () => {
         })
           .then((res) => res.json())
           .then((data) => {
-            console.log("after profile save", data);
             if (data.insertedId) {
               Swal.fire({
                 position: "center",
@@ -84,7 +72,6 @@ const Register = () => {
           });
       })
       .catch((error) => {
-        console.log(error.message);
         Swal.fire({
           icon: "error",
           title: "Oops...",
@@ -94,65 +81,57 @@ const Register = () => {
   };
 
   return (
-    <div className="w-full max-w-lg mx-auto my-10 p-8 space-y-3 rounded-xl dark:bg-gray-50 dark:text-gray-800">
+    <div className="w-full max-w-lg mx-auto my-10 p-8 space-y-5 rounded-xl bg-white text-gray-800 dark:bg-gray-700 dark:text-gray-100 shadow-md">
       <h1 className="text-2xl font-bold text-center">Register</h1>
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="space-y-1 text-sm">
-          <label htmlFor="name" className="block dark:text-gray-600">
-            Full name
-          </label>
+          <label htmlFor="name" className="block">Full name</label>
           <input
-            type="name"
+            type="text"
             name="name"
             id="name"
             required
             placeholder="Enter your full name"
-            className="w-full px-4 py-3 rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600 border"
+            className="w-full px-4 py-3 rounded-md border dark:border-gray-600 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100"
           />
         </div>
         <div className="space-y-1 text-sm">
-          <label htmlFor="photo" className="block dark:text-gray-600">
-            Photo URL
-          </label>
+          <label htmlFor="photo" className="block">Photo URL</label>
           <input
-            type="photo"
+            type="url"
             name="photo"
             id="photo"
             required
             placeholder="Photo URL"
-            className="w-full px-4 py-3 rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600 border"
+            className="w-full px-4 py-3 rounded-md border dark:border-gray-600 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100"
           />
         </div>
         <div className="space-y-1 text-sm">
-          <label htmlFor="email" className="block dark:text-gray-600">
-            Email
-          </label>
+          <label htmlFor="email" className="block">Email</label>
           <input
             type="email"
             name="email"
             id="email"
-            placeholder="Email"
             required
-            className="w-full px-4 py-3 rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600 border"
+            placeholder="Email"
+            className="w-full px-4 py-3 rounded-md border dark:border-gray-600 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100"
           />
         </div>
         <div className="space-y-1 text-sm">
-          <label htmlFor="password" className="block dark:text-gray-600">
-            Password
-          </label>
+          <label htmlFor="password" className="block">Password</label>
           <div className="relative">
             <input
               type={showPassword ? "text" : "password"}
               name="password"
               id="password"
-              placeholder="Password"
               required
-              className="w-full px-4 py-3 rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600 border"
+              placeholder="Password"
+              className="w-full px-4 py-3 rounded-md border dark:border-gray-600 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100"
             />
             <button
               type="button"
-              className="text-xl font-bold absolute top-3 right-3"
               onClick={() => setShowPassword(!showPassword)}
+              className="absolute top-3 right-3 text-xl text-gray-600 dark:text-gray-300"
             >
               {showPassword ? <FaEyeSlash /> : <FaEye />}
             </button>
@@ -160,37 +139,33 @@ const Register = () => {
         </div>
         <button
           type="submit"
-          className="block w-full p-3 text-center rounded-sm dark:text-gray-50 dark:bg-violet-600"
+          className="block w-full p-3 rounded-md text-white bg-violet-600 hover:bg-violet-700 transition"
         >
           Register
         </button>
       </form>
-      <div className="flex items-center pt-4 space-x-1">
-        <div className="flex-1 h-px sm:w-16 dark:bg-gray-300"></div>
-        <p className="px-3 text-sm dark:text-gray-600">
-          Login with social accounts
-        </p>
-        <div className="flex-1 h-px sm:w-16 dark:bg-gray-300"></div>
+
+      <div className="flex items-center pt-4 space-x-2">
+        <div className="flex-1 h-px bg-gray-300 dark:bg-gray-600"></div>
+        <p className="text-sm">Or Register with</p>
+        <div className="flex-1 h-px bg-gray-300 dark:bg-gray-600"></div>
       </div>
-      <div className="flex justify-center space-x-4">
-        <button aria-label="Log in with Google" className="p-3 rounded-sm">
+
+      <div className="flex justify-center gap-4 pt-2 text-xl">
+        <button aria-label="Google login" className="p-2 hover:text-violet-600">
           <FaGoogle />
         </button>
-        <button aria-label="Log in with Twitter" className="p-3 rounded-sm">
+        <button aria-label="Twitter login" className="p-2 hover:text-violet-600">
           <FaTwitter />
         </button>
-        <button aria-label="Log in with GitHub" className="p-3 rounded-sm">
+        <button aria-label="GitHub login" className="p-2 hover:text-violet-600">
           <FaGithub />
         </button>
       </div>
-      <p className="text-xs text-center sm:px-6 dark:text-gray-600">
-        All ready have an account?
-        <Link
-          to={"/login"}
-          rel="noopener noreferrer"
-          href="#"
-          className="underline dark:text-gray-800 font-bold"
-        >
+
+      <p className="text-sm text-center mt-4">
+        Already have an account?{" "}
+        <Link to="/login" className="font-semibold underline text-violet-600">
           Login
         </Link>
       </p>

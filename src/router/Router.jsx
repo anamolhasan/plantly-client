@@ -3,12 +3,13 @@ import RootLayout from "../layouts/RootLayout";
 import Home from "../pages/Home";
 import MyPlantly from "../pages/MyPlantly";
 import AllPlantly from "../pages/AllPlantly";
-import Error from "../components/Error";
+import Error from "../pages/Error";
 import Login from "../pages/registion/Login";
 import Register from "../pages/registion/Register";
 import AllPlantDetails from "../pages/PlantDetails";
 import AddPlant from "../pages/AddPlant";
 import PrivateRoute from "../provider/PrivateRoute";
+import UpdatePlantly from "../pages/UpdatePlantly";
 
 
 
@@ -30,6 +31,14 @@ const router = createBrowserRouter([
                 path:'myPlantly',
                 element:<PrivateRoute>
                     <MyPlantly />
+                </PrivateRoute>
+            },
+            {
+                path:'/updatePlantly/:id',
+                loader:({params})=>fetch(`http://localhost:3000/plantly/${params.id}`),
+                element:<PrivateRoute>
+                    
+                    <UpdatePlantly />
                 </PrivateRoute>
             },
             {
@@ -55,7 +64,11 @@ const router = createBrowserRouter([
             {
                 path:'register', 
                 Component:Register
-            }
+            },
+            // {
+            //   path:'*',
+            //   Component: <Error />
+            // }
         ]
     }
 ])
