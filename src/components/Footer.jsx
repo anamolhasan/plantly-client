@@ -26,7 +26,7 @@ const Footer = () => {
           <h4 className="text-lg font-semibold mb-2">Follow Us</h4>
           <div className="flex space-x-4 text-xl">
             <a
-              href="https://facebook.com"
+              href="https://www.facebook.com/an.am.hsan.2024?mibextid=ZbWKwL"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-green-600"
@@ -54,7 +54,7 @@ const Footer = () => {
       </div>
 
       <div className="text-center text-sm text-gray-600 dark:text-gray-400 mt-6">
-        &copy; {new Date().getFullYear()} Plantly. All rights reserved.
+        &copy; By Anamol hasan {new Date().getFullYear()} Plantly. All rights reserved.
       </div>
     </footer>
   );

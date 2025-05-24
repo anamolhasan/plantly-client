@@ -72,15 +72,15 @@ A full-stack, responsive web application to help plant lovers manage and monitor
 
 ## 📷 Screenshots
 
-_Include screenshots of your homepage, plant details page, dark/light theme toggle, etc._
+![alt text](image.png)
 
 ---
 
 ## 🧑‍💻 Author
 
-👤 [Your Name]  
-🔗 Portfolio: [your-portfolio-link.com]  
-📧 Email: your-email@example.com  
+👤 [Anamol hasan]  
+
+📧 Email: mdamamolhasan1998@gmail.com  
 
 ---
 
