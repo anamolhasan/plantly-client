@@ -46,12 +46,12 @@ const MyPlantly = () => {
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900 dark:text-gray-100 p-4">
       <div className="flex justify-between items-center mb-4">
-        <h2 className="text-2xl font-bold">
+        <h2 className="text-xl md:text-2xl font-bold">
           🌿 My Plants ({myPlant.length})
         </h2>
         <Link
           to={"/AddPlantForm"}
-          className="text-xl font-bold btn bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+          className="md:text-xl font-bold btn bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
         >
           🌱 Add New Plants
         </Link>

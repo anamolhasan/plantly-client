@@ -1,11 +1,10 @@
 import { format } from "date-fns";
-import React, { useContext, useEffect, useState } from "react";
-import { Link } from "react-router"; // Ensure this path is correct for your router
-import { AuthContext } from "../provider/AuthContext";
+import React, {  useEffect, useState } from "react";
+import { Link } from "react-router"; ;
 
 const NewPlants = () => {
   const [plants, setPlants] = useState([]);
-  const { user } = useContext(AuthContext);
+ 
 
   useEffect(() => {
     fetch("http://localhost:3000/plantly")
@@ -47,7 +46,7 @@ const NewPlants = () => {
 
             <Link
               to={`/allPlantlyDetails/${plant._id}`}
-              className="btn btn-sm btn-outline dark:border-gray-500 dark:text-white mt-2"
+              className="btn btn-sm btn-outline dark:border-gray-500 dark:text-white dark:hover:bg-gray-600 mt-2"
             >
               View Details
             </Link>
