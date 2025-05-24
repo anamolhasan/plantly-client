@@ -72,7 +72,7 @@ A full-stack, responsive web application to help plant lovers manage and monitor
 
 ## 📷 Screenshots
 
-![alt text](image.png)
+![alt text](image-1.png)
 
 ---
 
