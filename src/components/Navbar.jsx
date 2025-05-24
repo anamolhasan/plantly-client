@@ -5,21 +5,34 @@ import { Link, NavLink } from "react-router";
 import { AuthContext } from "../provider/AuthContext";
 import ThemeToggle from "./ThemeToggle";
 import { Tooltip } from "react-tooltip";
+import Swal from "sweetalert2";
 
 const Navbar = () => {
   const { user, logOut } = useContext(AuthContext);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const handleLogout = () => {
-    logOut()
-      .then(() => console.log("Logged out"))
-      .catch((error) => console.error(error));
-  };
-
-  // const toggleMenu = () => {
-  //   setIsMenuOpen(!isMenuOpen);
-  // };
-
+  Swal.fire({
+    title: 'Are you sure?',
+    text: 'Do you really want to log out?',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Yes, log out!',
+  }).then((result) => {
+    if (result.isConfirmed) {
+      logOut()
+        .then(() => {
+          Swal.fire('Logged out!', 'You have been successfully logged out.', 'success');
+        })
+        .catch((error) => {
+          console.error(error);
+          Swal.fire('Error!', 'Something went wrong while logging out!', 'error');
+        });
+    }
+  });
+};
   return (
     <header className="sticky top-0 z-50 p-4 bg-white dark:bg-gray-900 dark:text-white shadow-md">
       <div className="container flex justify-between items-center h-16 mx-auto">
@@ -200,7 +213,7 @@ const Navbar = () => {
           </div>
         </div>
       )}
-      <Tooltip id="logo-tooltip" place="bottom"/>
+      <Tooltip id="logo-tooltip" place="bottom" className="z-50 bg-green-700 text-white px-3 py-1 rounded shadow-lg"/>
     </header>
   );
 };

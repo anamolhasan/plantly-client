@@ -12,7 +12,7 @@ import { toast } from "react-toastify";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const { signinUser } = useContext(AuthContext);
+  const { signinUser,signInGoogle } = useContext(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
   const from = location.state?.from?.pathname || '/';
@@ -29,8 +29,19 @@ const Login = () => {
         navigate(from, { replace: true });
       })
       .catch((error) => {
-        console.error("লগইন ব্যর্থ", error);
-        toast.error("লগইন ব্যর্থ! তথ্য যাচাই করুন।");
+         toast.error("লগইন ব্যর্থ", error);
+        // toast.error("লগইন ব্যর্থ! তথ্য যাচাই করুন।");
+      });
+  };
+
+  const handleGoogleLogin = () => {
+    signInGoogle()
+      .then((result) => {
+         toast.success("Google রেজিস্ট্রেশন সফল হয়েছে!");
+        navigate(from, { replace: true });
+      })
+      .catch((error) => {
+        toast.error("Google login failed", error);
       });
   };
 
@@ -73,7 +84,7 @@ const Login = () => {
             </button>
           </div>
           <div className="flex justify-end text-xs mt-1">
-            <a href="#" className="text-violet-600 hover:underline">
+            <a href="#" className="dark:text-white hover:underline">
               Forgot Password?
             </a>
           </div>
@@ -94,7 +105,7 @@ const Login = () => {
       </div>
 
       <div className="flex justify-center space-x-4">
-        <button aria-label="Log in with Google" className="p-3 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+        <button  onClick={handleGoogleLogin} aria-label="Log in with Google" className="p-3 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition">
           <FaGoogle />
         </button>
         <button aria-label="Log in with Twitter" className="p-3 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition">
@@ -107,7 +118,7 @@ const Login = () => {
 
       <p className="text-xs text-center mt-4">
         Don't have an account?{" "}
-        <Link to="/register" className="underline text-violet-600 font-semibold">
+        <Link to="/register" className="underline dark:text-white font-semibold">
           Sign up
         </Link>
       </p>

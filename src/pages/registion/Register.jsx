@@ -9,10 +9,11 @@ import {
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../provider/AuthContext";
 import Swal from "sweetalert2";
+import { toast } from "react-toastify";
 
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const { createUser, user, setUser, updateUser } = useContext(AuthContext);
+  const { createUser, signInGoogle, setUser, updateUser } = useContext(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
   const from = location.state?.from?.pathname || "/";
@@ -22,6 +23,26 @@ const Register = () => {
     const form = e.target;
     const formData = new FormData(form);
     const { email, password, ...restFormData } = Object.fromEntries(formData.entries());
+
+     // Password validation
+    const errors = [];
+    if (!/[A-Z]/.test(password)) {
+      errors.push("পাসওয়ার্ডে অন্তত একটি বড় হাতের অক্ষর থাকতে হবে।");
+     
+    }
+    if (!/[a-z]/.test(password)) {
+      errors.push("পাসওয়ার্ডে অন্তত একটি ছোট হাতের অক্ষর থাকতে হবে।");
+    
+    }
+    if (password.length < 6) {
+      errors.push("পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে।");
+   
+    }
+  
+    if (errors.length > 0) {
+      errors.forEach(err => toast.error(err));
+      return; // validation fail হলে নিচে আর যাবে না
+    }
 
     createUser(email, password)
       .then((result) => {
@@ -77,6 +98,17 @@ const Register = () => {
           title: "Oops...",
           text: error.message,
         });
+      });
+  };
+
+  const handleGoogleLogin = () => {
+    signInGoogle()
+      .then((result) => {
+         toast.success("Google রেজিস্ট্রেশন সফল হয়েছে!");
+        navigate(from, { replace: true });
+      })
+      .catch((error) => {
+        toast.error("Google login failed", error);
       });
   };
 
@@ -152,7 +184,7 @@ const Register = () => {
       </div>
 
       <div className="flex justify-center gap-4 pt-2 text-xl">
-        <button aria-label="Google login" className="p-2 hover:text-violet-600">
+        <button  onClick={handleGoogleLogin} aria-label="Google login" className="p-2 hover:text-violet-600">
           <FaGoogle />
         </button>
         <button aria-label="Twitter login" className="p-2 hover:text-violet-600">
@@ -165,7 +197,7 @@ const Register = () => {
 
       <p className="text-sm text-center mt-4">
         Already have an account?{" "}
-        <Link to="/login" className="font-semibold underline text-violet-600">
+        <Link to="/login" className="font-semibold underline dark:text-white">
           Login
         </Link>
       </p>

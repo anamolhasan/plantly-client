@@ -10,30 +10,34 @@ const Home = () => {
         <Banner />
       
         <NewPlants />
-        <Carousel1 />
+       
         <IDo />
         
 
 
-<section className="my-16 px-4 py-10 bg-blue-50 dark:bg-gray-900 rounded-lg shadow-md max-w-6xl mx-auto">
-  <h2 className="text-3xl font-bold text-blue-800 dark:text-blue-300 mb-6 text-center">
-    📊 Our Plant Tracker At a Glance
+<section className="mb-20 px-6 py-14 bg-gradient-to-r from-green-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 rounded-3xl shadow-xl max-w-7xl mx-auto transition-all duration-300">
+  <h2 className="text-4xl font-extrabold text-center text-green-700 dark:text-green-300 mb-10 tracking-tight">
+    🌱 Plant Tracker Overview
   </h2>
-  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-    <div className="bg-white dark:bg-gray-800 p-6 rounded shadow">
-      <h3 className="text-xl font-semibold text-gray-700 dark:text-white">+1200</h3>
-      <p className="text-gray-600 dark:text-gray-300">Plants Tracked</p>
+  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 text-center">
+    <div className="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-md hover:shadow-xl transition duration-300">
+      <div className="text-5xl mb-3 text-green-500">🌿</div>
+      <h3 className="text-2xl font-bold text-gray-800 dark:text-white">+1,200</h3>
+      <p className="text-gray-600 dark:text-gray-400 mt-1">Plants Tracked</p>
     </div>
-    <div className="bg-white dark:bg-gray-800 p-6 rounded shadow">
-      <h3 className="text-xl font-semibold text-gray-700 dark:text-white">+300</h3>
-      <p className="text-gray-600 dark:text-gray-300">Active Users</p>
+    <div className="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-md hover:shadow-xl transition duration-300">
+      <div className="text-5xl mb-3 text-blue-500">👥</div>
+      <h3 className="text-2xl font-bold text-gray-800 dark:text-white">+300</h3>
+      <p className="text-gray-600 dark:text-gray-400 mt-1">Active Users</p>
     </div>
-    <div className="bg-white dark:bg-gray-800 p-6 rounded shadow">
-      <h3 className="text-xl font-semibold text-gray-700 dark:text-white">92%</h3>
-      <p className="text-gray-600 dark:text-gray-300">Plant Health Success Rate</p>
+    <div className="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-md hover:shadow-xl transition duration-300">
+      <div className="text-5xl mb-3 text-yellow-500">🌞</div>
+      <h3 className="text-2xl font-bold text-gray-800 dark:text-white">92%</h3>
+      <p className="text-gray-600 dark:text-gray-400 mt-1">Health Success Rate</p>
     </div>
   </div>
 </section>
+
 
     </div>
   )

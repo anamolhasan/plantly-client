@@ -45,7 +45,7 @@ const NewPlants = () => {
             </p>
 
             <Link
-              to={`/allPlantlyDetails/${plant._id}`}
+              to={`/plantlyDetails/${plant._id}`}
               className="btn btn-sm btn-outline dark:border-gray-500 dark:text-white dark:hover:bg-gray-600 mt-2"
             >
               View Details

@@ -2,8 +2,10 @@ import React, { useEffect, useState } from "react";
 import { AuthContext } from "./AuthContext";
 import {
   createUserWithEmailAndPassword,
+  GoogleAuthProvider,
   onAuthStateChanged,
   signInWithEmailAndPassword,
+  signInWithPopup,
   signOut,
   updateProfile,
 } from "firebase/auth";
@@ -12,6 +14,8 @@ import { auth } from "../firebase/firebase.init";
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+
+  const provider = new GoogleAuthProvider()
 
   //create user
   const createUser = (email, password) => {
@@ -24,6 +28,12 @@ const AuthProvider = ({ children }) => {
     setLoading(true);
     return signInWithEmailAndPassword(auth, email, password);
   };
+
+  // sign in google 
+  const signInGoogle = () => {
+    setLoading(true)
+    return signInWithPopup(auth,provider)
+  }
 
   //   update user
   const updateUser = (updateData) => {
@@ -55,6 +65,7 @@ const AuthProvider = ({ children }) => {
     signinUser,
     updateUser,
     logOut,
+    signInGoogle
   };
   return <AuthContext value={userInfo}>{children}</AuthContext>;
 };
