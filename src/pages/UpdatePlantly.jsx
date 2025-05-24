@@ -29,7 +29,7 @@ const UpdatePlantly = () => {
     const updatedPlant = Object.fromEntries(formData.entries());
     console.log(updatedPlant);
 
-    fetch(`http://localhost:3000/plantly/${_id}`, {
+    fetch(`https://plantly-server-ten.vercel.app/plantly/${_id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

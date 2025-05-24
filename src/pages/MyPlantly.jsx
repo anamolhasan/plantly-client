@@ -10,7 +10,7 @@ const MyPlantly = () => {
 
   useEffect(() => {
     if (!loading && user?.email) {
-      fetch(`http://localhost:3000/plantly?email=${user.email}`)
+      fetch(`https://plantly-server-ten.vercel.app/plantly?email=${user.email}`)
         .then((res) => res.json())
         .then((data) => setMyPlants(data));
     }
@@ -27,7 +27,7 @@ const MyPlantly = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:3000/plantly/${_id}`, {
+        fetch(`https://plantly-server-ten.vercel.app/plantly/${_id}`, {
           method: "DELETE",
         })
           .then((res) => res.json())

@@ -15,7 +15,7 @@ const AddPlant = () => {
 
     addNewPlant.addedTime = new Date().toISOString();
 
-    fetch("http://localhost:3000/plantly", {
+    fetch("https://plantly-server-ten.vercel.app/plantly", {
       method: "POST",
       headers: {
         "content-type": "application/json",

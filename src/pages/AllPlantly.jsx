@@ -83,7 +83,7 @@ const AllPlantly = () => {
                   {plant.wateringFrequency}
                 </td>
                 <th>
-                  <Link to={`/allPlantlyDetails/${plant._id}`}>
+                  <Link to={`/plantlyDetails/${plant._id}`}>
                     <button className="btn btn-ghost btn-xs dark:text-white hover:text-black">
                       View Details
                     </button>

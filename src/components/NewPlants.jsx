@@ -7,7 +7,7 @@ const NewPlants = () => {
  
 
   useEffect(() => {
-    fetch("http://localhost:3000/plantly")
+    fetch("https://plantly-server-ten.vercel.app/plantly")
       .then((res) => res.json())
       .then((data) => {
         const recent = data.slice(-6).reverse(); // Last 6 added plants

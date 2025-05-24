@@ -1,109 +1,60 @@
 import React from "react";
+import { FaFacebook, FaInstagram, FaTwitter, FaLeaf } from "react-icons/fa";
+
 
 const Footer = () => {
   return (
-    <footer className="p-6 dark:bg-gray-100 dark:text-gray-800">
-      <div className="container grid grid-cols-2 mx-auto gap-x-3 gap-y-8 sm:grid-cols-3 md:grid-cols-4">
-        <div className="flex flex-col space-y-4">
-          <h2 className="font-medium">Getting started</h2>
-          <div className="flex flex-col space-y-2 text-sm dark:text-gray-600">
-            <a rel="noopener noreferrer" href="#">
-              Installation
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              Release Notes
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              Upgrade Guide
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              Using with Preprocessors
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              Optimizing for Production
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              Browser Support
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              IntelliSense
-            </a>
-          </div>
+    <footer className="bg-green-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 pt-10 pb-6 mt-10 border-t">
+      <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        {/* Logo & Name */}
+        <div className="flex items-center gap-2 text-2xl font-bold">
+          <FaLeaf className="text-green-600 dark:text-green-400" />
+          <span>Plantly</span>
         </div>
-        <div className="flex flex-col space-y-4">
-          <h2 className="font-medium">Core Concepts</h2>
-          <div className="flex flex-col space-y-2 text-sm dark:text-gray-600">
-            <a rel="noopener noreferrer" href="#">
-              Utility-First
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              Responsive Design
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              Hover, Focus, &amp; Other States
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              Dark Mode
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              Adding Base Styles
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              Extracting Components
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              Adding New Utilities
-            </a>
-          </div>
+
+        {/* Contact Info */}
+        <div>
+          <h4 className="text-lg font-semibold mb-2">Contact Us</h4>
+          <p>Email: mdanamolhasan1998@gmail.com</p>
+          <p>Phone: +880 1950029882</p>
+          <p>Address: Brhmon-baria, Bangladesh</p>
         </div>
-        <div className="flex flex-col space-y-4">
-          <h2 className="font-medium">Customization</h2>
-          <div className="flex flex-col space-y-2 text-sm dark:text-gray-600">
-            <a rel="noopener noreferrer" href="#">
-              Configuration
+
+        {/* Social Links */}
+        <div>
+          <h4 className="text-lg font-semibold mb-2">Follow Us</h4>
+          <div className="flex space-x-4 text-xl">
+            <a
+              href="https://facebook.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-green-600"
+            >
+              <FaFacebook />
             </a>
-            <a rel="noopener noreferrer" href="#">
-              Theme Configuration
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-green-600"
+            >
+              <FaInstagram />
             </a>
-            <a rel="noopener noreferrer" href="#">
-              Breakpoints
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              Customizing Colors
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              Customizing Spacing
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              Configuring Variants
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              Plugins
-            </a>
-          </div>
-        </div>
-        <div className="flex flex-col space-y-4">
-          <h2 className="font-medium">Community</h2>
-          <div className="flex flex-col space-y-2 text-sm dark:text-gray-600">
-            <a rel="noopener noreferrer" href="#">
-              GitHub
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              Discord
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              Twitter
-            </a>
-            <a rel="noopener noreferrer" href="#">
-              YouTube
+            <a
+              href="https://twitter.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-green-600"
+            >
+              <FaTwitter />
             </a>
           </div>
         </div>
       </div>
-      <div className="flex items-center justify-center px-6 pt-12 text-sm">
-        <span className="dark:text-gray-600">
-          © Copyright 1986. All Rights Reserved.
-        </span>
+
+      <div className="text-center text-sm text-gray-600 dark:text-gray-400 mt-6">
+        &copy; {new Date().getFullYear()} Plantly. All rights reserved.
       </div>
     </footer>
   );

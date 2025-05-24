@@ -10,6 +10,7 @@ import AllPlantDetails from "../pages/PlantDetails";
 import AddPlant from "../pages/AddPlant";
 import PrivateRoute from "../provider/PrivateRoute";
 import UpdatePlantly from "../pages/UpdatePlantly";
+import PlantDetails from "../pages/PlantDetails";
 
 
 
@@ -35,7 +36,7 @@ const router = createBrowserRouter([
             },
             {
                 path:'/updatePlantly/:id',
-                loader:({params})=>fetch(`http://localhost:3000/plantly/${params.id}`),
+                loader:({params})=>fetch(`https://plantly-server-ten.vercel.app/plantly/${params.id}`),
                 element:<PrivateRoute>
                     
                     <UpdatePlantly />
@@ -43,13 +44,13 @@ const router = createBrowserRouter([
             }, 
             {
                 path:'allPlantly',
-                loader:()=>fetch('http://localhost:3000/plantly'),
+                loader:()=>fetch('https://plantly-server-ten.vercel.app/plantly'),
                 Component:AllPlantly
             },
             {
-                path:'allPlantlyDetails/:id',
-                loader:({params})=>fetch(`http://localhost:3000/plantly/${params.id}`),
-                Component:AllPlantDetails
+                path:'plantlyDetails/:id',
+                loader:({params})=>fetch(`https://plantly-server-ten.vercel.app/plantly/${params.id}`),
+                Component:PlantDetails
             },
             {
                 path:'AddPlantForm',
