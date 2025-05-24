@@ -2,21 +2,25 @@ import React from 'react'
 
 const Carousel4 = () => {
   return (
-   <section className="bg-gray-300 rounded-2xl dark:text-gray-800">
-    <div className="container flex flex-col justify-center p-6 mx-auto lg:flex-row lg:justify-between">
-      <div className="flex items-center justify-center p-6 mt-8 lg:mt-0 h-72 sm:h-80 lg:h-96 xl:h-112 2xl:h-128">
-        <img src="https://i.ibb.co.com/PZcGsPSd/art.jpg" alt="" className=" object-contain h-72 sm:h-80 lg:h-96 xl:h-112 2xl:h-128 rounded-3xl" />
-      </div>
-      <div className="flex flex-col justify-center p-6 text-center rounded-sm lg:max-w-md xl:max-w-lg lg:text-left">
-        <h1 className="text-2xl font-bold leading-none sm:text-4xl">Dhaka Art Carnival</h1>
-        <p className="mt-6 mb-8 text-lg sm:mb-12">Experience a celebration of creativity at the Dhaka Art Carnival, featuring works by contemporary and traditional Bangladeshi artists.</p>
-        <div className="flex flex-col space-y-4 sm:items-center sm:justify-center sm:flex-row sm:space-y-0 sm:space-x-4 lg:justify-start">
-          {/* <a rel="noopener noreferrer" href="#" className="px-8 py-3 text-lg font-semibold rounded dark:bg-violet-600 dark:text-gray-50">Suspendisse</a> */}
-          <a rel="noopener noreferrer" href="#" className="px-8 py-3 text-lg font-semibold border rounded dark:border-gray-800">Booking now</a>
-        </div>
-      </div>
+   <div
+  className="hero bg-cover bg-center text-black dark:text-white rounded-2xl"
+  style={{
+    backgroundImage: "url('https://i.ibb.co/B2fs6DL7/hero-bannertree.jpg')",
+    backgroundBlendMode: "multiply",
+    backgroundColor: "rgba(0,0,0,0.5)",
+  }}
+>
+  <div className="hero-content text-center h-72 sm:h-80 lg:h-96 xl:h-112 2xl:h-128">
+    <div className="max-w-md  bg-opacity-70 k dark:bg-opacity-60 p-6 rounded-xl">
+      <h1 className="text-5xl font-bold">Hello there</h1>
+      <p className="py-6">
+        Provident cupiditate voluptatem et in. Quaerat fugiat ut assumenda excepturi exercitationem
+        quasi. In deleniti eaque aut repudiandae et a id nisi.
+      </p>
+      <button className="btn btn-primary">Get Started</button>
     </div>
-  </section>
+  </div>
+</div>
   )
 }
 

@@ -2,6 +2,7 @@ import React from 'react'
 import Banner from '../components/Banner'
 import NewPlants from '../components/NewPlants'
 import Carousel1 from '../components/carousel/Carousel1'
+import IDo from '../components/IDo'
 
 const Home = () => {
   return (
@@ -10,19 +11,8 @@ const Home = () => {
       
         <NewPlants />
         <Carousel1 />
-        <h2>Add tow place section</h2>
-        <section className="my-16 px-4 py-10 bg-green-50 dark:bg-gray-800 rounded-lg shadow-md max-w-6xl mx-auto">
-  <h2 className="text-3xl font-bold text-green-800 dark:text-green-300 mb-6 text-center">
-    🌱 Essential Plant Care Guide
-  </h2>
-  <ul className="list-disc list-inside text-gray-800 dark:text-gray-200 space-y-3 text-lg">
-    <li>✅ Water plants regularly based on their type and season.</li>
-    <li>☀️ Place in appropriate sunlight – indirect or direct as needed.</li>
-    <li>🌬️ Ensure proper air circulation to prevent mold.</li>
-    <li>🧪 Fertilize monthly with balanced nutrients.</li>
-    <li>🔍 Check for pests and clean leaves weekly.</li>
-  </ul>
-</section>
+        <IDo />
+        
 
 
 <section className="my-16 px-4 py-10 bg-blue-50 dark:bg-gray-900 rounded-lg shadow-md max-w-6xl mx-auto">
