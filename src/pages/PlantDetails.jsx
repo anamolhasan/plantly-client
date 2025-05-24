@@ -1,10 +1,11 @@
 import { useContext } from "react";
-import { Link, useLoaderData } from "react-router";
+import { Link, Navigate, useLoaderData  } from "react-router";
 import { AuthContext } from "../provider/AuthContext";
 
 const PlantDetails = () => {
   const plant = useLoaderData();
   const { user } = useContext(AuthContext);
+ 
   console.log(plant);
 
   const {
@@ -23,7 +24,8 @@ const PlantDetails = () => {
   } = plant;
   console.log(email);
   return (
-    <div className="pb-20 pt-5">
+    <>
+      {user?.email === plant.email ? <div className="pb-20 pt-5">
       <h2 className="text-center text-4xl font-bold dark:text-white">
         Plant Details info
       </h2>
@@ -101,7 +103,8 @@ const PlantDetails = () => {
           </p>
         </div>
       </div>
-    </div>
+    </div> : <Navigate to={'/login'}/> }
+    </>
   );
 };
 

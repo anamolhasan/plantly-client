@@ -50,7 +50,9 @@ const router = createBrowserRouter([
             {
                 path:'plantlyDetails/:id',
                 loader:({params})=>fetch(`https://plantly-server-ten.vercel.app/plantly/${params.id}`),
-                Component:PlantDetails
+               element:<PrivateRoute >
+                 <PlantDetails />
+               </PrivateRoute>
             },
             {
                 path:'AddPlantForm',

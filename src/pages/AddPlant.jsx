@@ -103,20 +103,23 @@ const AddPlant = () => {
               className="input w-full bg-white dark:bg-gray-700 text-black dark:text-white"
             />
           </fieldset>
-
           <fieldset className="bg-base-200 dark:bg-gray-800 border border-base-300 dark:border-gray-700 rounded-box p-4">
+           <label className="text-xs dark:text-white " htmlFor="lastWateredDate">Last Watered Date</label>
             <input
               type="date"
               name="lastWateredDate"
               required
+ 
               className="input w-full bg-white dark:bg-gray-700 text-black dark:text-white"
             />
           </fieldset>
 
           <fieldset className="bg-base-200 dark:bg-gray-800 border border-base-300 dark:border-gray-700 rounded-box p-4">
+             <label className="text-xs dark:text-white " htmlFor="nextWateringDate">Next Watering Date</label>
             <input
               type="date"
               name="nextWateringDate"
+             
               required
               className="input w-full bg-white dark:bg-gray-700 text-black dark:text-white"
             />
