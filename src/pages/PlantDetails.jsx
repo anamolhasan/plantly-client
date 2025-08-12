@@ -25,7 +25,7 @@ const PlantDetails = () => {
   console.log(email);
   return (
     <>
-      {user?.email === plant.email ? <div className="pb-20 pt-5">
+      { plant.email ? <div className="pb-20 pt-5">
       <h2 className="text-center text-4xl font-bold dark:text-white">
         Plant Details info
       </h2>
